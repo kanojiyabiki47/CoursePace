@@ -1,0 +1,6 @@
+{
+  "name": "CoursePace",
+  "description": "Turn long-form YouTube videos into structured daily learning courses with study notes, quizzes, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

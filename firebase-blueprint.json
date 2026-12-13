@@ -1,0 +1,393 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student learning preferences and study streak metadata",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "dailyGoalMinutes": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "dailyGoalMinutes",
+        "streakDays",
+        "lastStudyDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A structured multi-day learning course generated from a long-form YouTube video",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "channelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "youtubeVideoId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "totalDurationMinutes": {
+          "type": "integer"
+        },
+        "dailyPaceMinutes": {
+          "type": "integer"
+        },
+        "totalDays": {
+          "type": "integer"
+        },
+        "completedDays": {
+          "type": "integer"
+        },
+        "totalTasks": {
+          "type": "integer"
+        },
+        "completedTasks": {
+          "type": "integer"
+        },
+        "quizAverage": {
+          "type": "integer"
+        },
+        "quizzesTaken": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "channelName",
+        "youtubeUrl",
+        "youtubeVideoId",
+        "category",
+        "thumbnailUrl",
+        "totalDurationMinutes",
+        "dailyPaceMinutes",
+        "totalDays",
+        "completedDays",
+        "totalTasks",
+        "completedTasks",
+        "quizAverage",
+        "quizzesTaken",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseModule": {
+      "title": "CourseModule",
+      "description": "A single daily study slice with video timestamps, tasks, study notes, and quiz",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dayNumber": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "startSeconds": {
+          "type": "integer"
+        },
+        "endSeconds": {
+          "type": "integer"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "tasks": {
+          "type": "array"
+        },
+        "keyConcepts": {
+          "type": "array"
+        },
+        "studyNotes": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "personalNotes": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "quizQuestions": {
+          "type": "array"
+        },
+        "quizScore": {
+          "type": "integer"
+        },
+        "quizAttempts": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "ownerId",
+        "dayNumber",
+        "title",
+        "summary",
+        "startSeconds",
+        "endSeconds",
+        "durationMinutes",
+        "completed",
+        "tasks",
+        "keyConcepts",
+        "studyNotes",
+        "personalNotes",
+        "quizQuestions",
+        "quizScore",
+        "quizAttempts",
+        "updatedAt"
+      ]
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "A recorded study session entry for daily tracker analytics",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "minutesStudied": {
+          "type": "integer"
+        },
+        "tasksCompleted": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "date",
+        "courseId",
+        "courseTitle",
+        "minutesStudied",
+        "tasksCompleted",
+        "createdAt"
+      ]
+    },
+    "VaultConfig": {
+      "title": "VaultConfig",
+      "description": "Zero-knowledge PBKDF2 salt and AES-GCM key verification canary for end-to-end encrypted personal notes",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^vault$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "kdf": {
+          "type": "string",
+          "enum": ["PBKDF2-SHA256"]
+        },
+        "iterations": {
+          "type": "integer"
+        },
+        "saltB64": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "verifierCiphertext": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 512
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "version",
+        "kdf",
+        "iterations",
+        "saltB64",
+        "verifierCiphertext",
+        "fingerprint",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and daily study goal settings"
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Courses owned by the student"
+    },
+    "/users/{userId}/courses/{courseId}/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/CourseModule" },
+      "description": "Daily modules belonging to a student course"
+    },
+    "/users/{userId}/studyLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StudyLog" },
+      "description": "Daily study minutes and task completion logs"
+    },
+    "/users/{userId}/security/{vaultDocId}": {
+      "schema": { "$ref": "#/entities/VaultConfig" },
+      "description": "Zero-knowledge encryption salt and key verification canary for the student"
+    }
+  }
+}
